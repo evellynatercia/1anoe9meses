@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1 ano e 9 meses + Jogos do Amor</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fce8f1, #f9d5e5);
+      font-family: 'Georgia', serif;
+      color: #4a2c12;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+      margin-bottom: 40px;
+    }
+    h1, h2 {
+      font-family: 'Courier New', Courier, monospace;
+      color: #d97f00;
+      margin-bottom: 15px;
+    }
+    p.poema {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin: 10px 0;
+      font-style: italic;
+      color: #6a2a46;
+    }
+    footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #a06000;
+    }
+
+    /* Quiz styles */
+    #quiz .question {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #6a2a46;
+      text-align: left;
+    }
+    #quiz .answers button {
+      display: block;
+      width: 100%;
+      background: #f9b5d1;
+      border: none;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #5a2040;
+      transition: background 0.3s;
+      box-shadow: 0 3px 5px rgba(255, 182, 209, 0.5);
+    }
+    #quiz .answers button:hover {
+      background: #d97f9f;
+      color: #fff;
+      box-shadow: 0 5px 10px rgba(217, 127, 159, 0.8);
+    }
+    #quiz #result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d97f9f;
+      text-align: center;
+    }
+
+    /* Memory game styles */
+    #memory-game {
+      text-align: center;
+    }
+    #memory-game h2 {
+      color: #6a2a46;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      max-width: 400px;
+      margin: 0 auto 30px;
+    }
+    .card {
+      background: #f9b5d1;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(255, 182, 209, 0.5);
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #5a2040;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: transform 0.3s;
+      perspective: 1000px;
+    }
+    .card.flipped .front {
+      transform: rotateY(0deg);
+      z-index: 2;
+    }
+    .card.flipped .back {
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .front {
+      background: #f9b5d1;
+      color: #5a2040;
+      transform: rotateY(180deg);
+      font-style: italic;
+    }
+    .back {
+      background: #6a2a46;
+      color: #fce8f1;
+      font-size: 1.5rem;
+      font-weight: 900;
+      transform: rotateY(0deg);
+      cursor: pointer;
+    }
+    .disabled {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    #memory-result {
+      font-weight: bold;
+      color: #6a2a46;
+      margin-top: 10px;
+    }
+
+    /* Caça-Palavras styles */
+    #wordsearch {
+      margin-top: 30px;
+      text-align: center;
+    }
+    #wordsearch h2 {
+      color: #6a2a46;
+      margin-bottom: 15px;
+    }
+    #wordsearch table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      user-select: none;
+    }
+    #wordsearch td {
+      border: 1px solid #d97f9f;
+      width: 32px;
+      height: 32px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #5a2040;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    #wordsearch td.selected {
+      background-color: #d97f9f;
+      color: white;
+    }
+    #wordsearch #word-list {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #6a2a46;
+    }
+    #wordsearch #found-message {
+      margin-top: 15px;
+      color: #d97f9f;
+      font-weight: bold;
+    }
+
+    /* Jogo das Emoções */
+    #emotion-game {
+      margin-top: 40px;
+      text-align: center;
+    }
+    #emotion-game h2 {
+      color: #6a2a46;
+      margin-bottom: 15px;
+    }
+    #emotion-choices button {
+      margin: 5px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #f9b5d1;
+      color: #5a2040;
+      cursor: pointer;
+      box-shadow: 0 3px 5px rgba(255, 182, 209, 0.5);
+      transition: background 0.3s;
+    }
+    #emotion-choices button:hover {
+      background: #d97f9f;
+      color: white;
+      box-shadow: 0 5px 10px rgba(217, 127, 159, 0.8);
+    }
+    #emotion-result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #d97f9f;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        height: 80px;
+        font-size: 1rem;
+      }
+      .container {
+        padding: 20px;
+      }
+      #wordsearch td {
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+      }
+    }
+/* Corações flutuantes no fundo */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  width: 20px;
+  height: 20px;
+  background: #ff6b81;
+  transform: rotate(45deg);
+  animation: floatUp linear forwards;
+  opacity: 0.8;
+  z-index: 0;
+  border-radius: 3px 3px 0 0;
+  box-shadow:
+    -10px 0 0 #ff6b81,
+    0 -10px 0 #ff6b81;
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -50px;
+    opacity: 0.8;
+    transform: rotate(45deg) scale(1);
+  }
+  100% {
+    bottom: 110vh;
+    opacity: 0;
+    transform: rotate(45deg) scale(1.5);
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>1 ano e 9 meses</h1>
+    <p class="poema">1 ano e 9 meses, amor que só cresce</p>
+    <p class="poema">No tempo que voa, a gente floresce.</p>
+    <p class="poema">Entre risos, abraços, e algum tropeço,</p>
+    <p class="poema">Nosso laço é forte, é puro apreço.</p>
+
+    <p class="poema">Cada dia contigo é nova surpresa,</p>
+    <p class="poema">No seu sorriso, encontro a certeza.</p>
+    <p class="poema">De que esse amor é casa, é paz, é luz —</p>
+    <p class="poema">E a cada instante, só me seduz.</p>
+
+    <footer>Feito com carinho para você 💖</footer>
+  </div>
+
+  <!-- Quiz do Amor -->
+  <div class="container" id="quiz">
+    <h2>Quiz do Amor 💖</h2>
+    <div id="question-container"></div>
+    <div id="result"></div>
+  </div>
+
+  <!-- Jogo da Memória -->
+  <div class="container" id="memory-game">
+    <h2>Jogo da Memória 💕</h2>
+    <div class="grid" id="game-board"></div>
+    <div id="memory-result"></div>
+  </div>
+
+  <!-- Caça-Palavras -->
+  <div class="container" id="wordsearch">
+    <h2>Caça-Palavras ❤️</h2>
+    <table id="wordsearch-table"></table>
+    <div id="word-list"></div>
+    <div id="found-message"></div>
+  </div>
+
+  <!-- Jogo das Emoções -->
+  <div class="container" id="emotion-game">
+    <h2>Jogo das Emoções 😊</h2>
+    <p>Escolha qual emoção combina com a palavra:</p>
+    <div id="emotion-choices"></div>
+    <div id="emotion-result"></div>
+  </div>
+
+<script>
+  // --- Quiz do Amor ---
+  const quizData = [
+    {
+      question: "Qual a data que começamos nosso relacionamento?",
+      answers: [
+        { text: "1 ano e 9 meses atrás", correct: true },
+        { text: "2 anos atrás", correct: false },
+        { text: "1 ano e 6 meses atrás", correct: false },
+      ],
+    },
+    {
+      question: "O que nos gosta mais de fazer quando tamos juntos?",
+      answers: [
+        { text: "ficar dando beijo", correct: true },
+        { text: "ficar brigando", correct: false },
+        { text: "assintindo", correct: false },
+      ],
+    },
+    {
+      question: "quando foi o primeiro selinho?",
+      answers: [
+       
+        { text: "09/11/2023", correct: false },
+         { text: "20/01/2024", correct: true },
+        { text: "19/01/2024", correct: false },
+      ],
+    },
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionContainer = document.getElementById("question-container");
+  const resultDiv = document.getElementById("result");
+
+  function showQuestion() {
+    const q = quizData[currentQuestion];
+    questionContainer.innerHTML = `<div class="question">${q.question}</div>`;
+    const answersDiv = document.createElement("div");
+    answersDiv.classList.add("answers");
+    q.answers.forEach((answer, idx) => {
+      const btn = document.createElement("button");
+      btn.textContent = answer.text;
+      btn.onclick = () => selectAnswer(answer.correct);
+      answersDiv.appendChild(btn);
+    });
+    questionContainer.appendChild(answersDiv);
+  }
+
+  function selectAnswer(correct) {
+    if (correct) score++;
+    currentQuestion++;
+    if (currentQuestion < quizData.length) {
+      showQuestion();
+    } else {
+      questionContainer.innerHTML = "";
+      resultDiv.textContent = `Você acertou ${score} de ${quizData.length} perguntas! 💖`;
+    }
+  }
+
+  showQuestion();
+
+  // --- Jogo da Memória ---
+  const memoryWords = ["minha vida", "bebezinho", "amor da minha vida", "eu te amo", "moana", "lorenzo"];
+  let memoryCards = [...memoryWords, ...memoryWords];
+  memoryCards = memoryCards.sort(() => Math.random() - 0.5);
+
+  const gameBoard = document.getElementById("game-board");
+  let firstCard = null;
+  let secondCard = null;
+  let lockBoard = false;
+  let matches = 0;
+
+  function createCard(word) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.dataset.word = word;
+
+    const front = document.createElement("div");
+    front.classList.add("front");
+    front.textContent = word;
+
+    const back = document.createElement("div");
+    back.classList.add("back");
+    back.textContent = "?";
+
+    card.appendChild(front);
+    card.appendChild(back);
+
+    card.addEventListener("click", () => {
+      if (lockBoard || card === firstCard || card.classList.contains("flipped")) return;
+      card.classList.add("flipped");
+      if (!firstCard) {
+        firstCard = card;
+        return;
+      }
+      secondCard = card;
+      checkForMatch();
+    });
+
+    return card;
+  }
+
+  function checkForMatch() {
+    lockBoard = true;
+    if (firstCard.dataset.word === secondCard.dataset.word) {
+      matches++;
+      firstCard.removeEventListener("click", () => {});
+      secondCard.removeEventListener("click", () => {});
+      resetBoard();
+      if (matches === memoryWords.length) {
+        document.getElementById("memory-result").textContent = "Parabéns! Você encontrou todos os pares! 💕";
+      }
+    } else {
+      setTimeout(() => {
+        firstCard.classList.remove("flipped");
+        secondCard.classList.remove("flipped");
+        resetBoard();
+      }, 1200);
+    }
+  }
+
+  function resetBoard() {
+    [firstCard, secondCard] = [null, null];
+    lockBoard = false;
+  }
+
+  memoryCards.forEach(word => {
+    gameBoard.appendChild(createCard(word));
+  });
+
+  // --- Caça-Palavras ---
+  // Palavras para caça-palavras
+  const wordsToFind = ["AMOR", "CARINHO", "SAUDADE", "BEIJO", "ABRAÇO"];
+  const gridSize = 10;
+  let grid = [];
+  let foundWords = [];
+
+  // Gera uma matriz com letras aleatórias
+  function generateEmptyGrid(size) {
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let arr = [];
+    for (let i = 0; i < size; i++) {
+      arr[i] = [];
+      for (let j = 0; j < size; j++) {
+        arr[i][j] = letters.charAt(Math.floor(Math.random() * letters.length));
+      }
+    }
+    return arr;
+  }
+
+  // Insere palavras horizontalmente para simplicidade
+  function placeWords(grid, words) {
+    words.forEach(word => {
+      let placed = false;
+      while (!placed) {
+        let row = Math.floor(Math.random() * gridSize);
+        let col = Math.floor(Math.random() * (gridSize - word.length));
+        // Verifica se espaço está livre
+        let canPlace = true;
+        for (let k = 0; k < word.length; k++) {
+          if (grid[row][col + k] !== ' ' && grid[row][col + k] !== undefined && grid[row][col + k] !== word[k]) {
+            canPlace = false;
+            break;
+          }
+        }
+        if (canPlace) {
+          for (let k = 0; k < word.length; k++) {
+            grid[row][col + k] = word[k];
+          }
+          placed = true;
+        }
+      }
+    });
+  }
+
+  function renderWordSearch() {
+    const table = document.getElementById("wordsearch-table");
+    table.innerHTML = "";
+
+    for (let i = 0; i < gridSize; i++) {
+      const tr = document.createElement("tr");
+      for (let j = 0; j < gridSize; j++) {
+        const td = document.createElement("td");
+        td.textContent = grid[i][j];
+        td.dataset.row = i;
+        td.dataset.col = j;
+        td.addEventListener("click", () => selectLetter(td));
+        tr.appendChild(td);
+      }
+      table.appendChild(tr);
+    }
+  }
+
+  let selectedCells = [];
+
+  function selectLetter(td) {
+    if (td.classList.contains("selected")) {
+      td.classList.remove("selected");
+      selectedCells = selectedCells.filter(c => c !== td);
+    } else {
+      td.classList.add("selected");
+      selectedCells.push(td);
+    }
+    checkSelectedWord();
+  }
+
+  function checkSelectedWord() {
+    const selectedWord = selectedCells.map(td => td.textContent).join('');
+    const reversedWord = selectedCells.map(td => td.textContent).reverse().join('');
+    if (wordsToFind.includes(selectedWord) || wordsToFind.includes(reversedWord)) {
+      selectedCells.forEach(td => td.classList.add("disabled"));
+      foundWords.push(selectedWord);
+      document.getElementById("found-message").textContent = `Você encontrou: ${selectedWord}`;
+      selectedCells = [];
+      updateWordList();
+      if (foundWords.length === wordsToFind.length) {
+        document.getElementById("found-message").textContent = "Parabéns! Você achou todas as palavras! ❤️";
+      }
+    }
+  }
+
+  function updateWordList() {
+    const wordListDiv = document.getElementById("word-list");
+    wordListDiv.textContent = "Palavras para encontrar: " + wordsToFind.filter(w => !foundWords.includes(w)).join(", ");
+  }
+
+  // Inicializa caça-palavras
+  grid = generateEmptyGrid(gridSize);
+  // Preenche com espaços para podermos sobrescrever palavras
+  for (let i = 0; i < gridSize; i++) {
+    for (let j = 0; j < gridSize; j++) {
+      grid[i][j] = ' ';
+    }
+  }
+  placeWords(grid, wordsToFind);
+  // Preenche o restante com letras aleatórias para deixar visual bonito
+  for (let i = 0; i < gridSize; i++) {
+    for (let j = 0; j < gridSize; j++) {
+      if (grid[i][j] === ' ') {
+       
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      grid[i][j] = letters.charAt(Math.floor(Math.random() * letters.length));
+    }
+  }
+}
+
+renderWordSearch();
+updateWordList();
+
+// --- Jogo das Emoções ---
+const emotionsData = [
+  { word: "Alegria", correctEmotion: "😊" },
+  { word: "Tristeza", correctEmotion: "😢" },
+  { word: "Raiva", correctEmotion: "😡" },
+  { word: "Amor", correctEmotion: "❤️" },
+  { word: "Surpresa", correctEmotion: "😲" },
+];
+
+let currentEmotionIndex = 0;
+
+const emotionChoicesDiv = document.getElementById("emotion-choices");
+const emotionResultDiv = document.getElementById("emotion-result");
+
+function showEmotionQuestion() {
+  emotionResultDiv.textContent = "";
+  emotionChoicesDiv.innerHTML = "";
+  const current = emotionsData[currentEmotionIndex];
+  const shuffledEmojis = shuffleArray(["😊", "😢", "😡", "❤️", "😲"]);
+
+  const question = document.createElement("p");
+  question.textContent = `Qual emoji representa "${current.word}"?`;
+  emotionChoicesDiv.appendChild(question);
+
+  shuffledEmojis.forEach(emoji => {
+    const btn = document.createElement("button");
+    btn.textContent = emoji;
+    btn.onclick = () => checkEmotionAnswer(emoji);
+    emotionChoicesDiv.appendChild(btn);
+  });
+}
+
+function checkEmotionAnswer(selectedEmoji) {
+  const current = emotionsData[currentEmotionIndex];
+  if (selectedEmoji === current.correctEmotion) {
+    emotionResultDiv.textContent = "Você acertou! 🎉";
+  } else {
+    emotionResultDiv.textContent = `Ops! A resposta certa era ${current.correctEmotion}.`;
+  }
+  currentEmotionIndex++;
+  if (currentEmotionIndex < emotionsData.length) {
+    setTimeout(showEmotionQuestion, 2000);
+  } else {
+    setTimeout(() => {
+      emotionResultDiv.textContent = "Parabéns! Você terminou o Jogo das Emoções! 💖";
+      emotionChoicesDiv.innerHTML = "";
+    }, 2000);
+  }
+}
+
+function shuffleArray(arr) {
+  let array = arr.slice();
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+showEmotionQuestion();
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+
+    heart.style.left = Math.random() * 100 + 'vw'; // posição horizontal aleatória
+    heart.style.animationDuration = (3 + Math.random() * 5) + 's'; // tempo de subida aleatório
+    heart.style.width = heart.style.height = (10 + Math.random() * 20) + 'px'; // tamanho aleatório
+
+    document.body.appendChild(heart);
+
+    // Remove o coração depois da animação
+    heart.addEventListener('animationend', () => {
+      heart.remove();
+    });
+  }
+
+  // Criar vários corações em intervalos
+  setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
